@@ -1,0 +1,1263 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/21/2025 8:17:07 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-B1OU3RF"
+  DTS:CreatorName="DESKTOP-B1OU3RF\Khanh Han"
+  DTS:DTSID="{1781BA9C-B249-4D98-B629-47237AF338AC}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{82DB2930-70C1-46F5-900B-80CD80427F6B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.NDSDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A3C7EC74-E0A8-4AAB-9D9B-F7EAFE72C9EE}"
+      DTS:ObjectName="DESKTOP-B1OU3RF\SQL2022.NDSDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-B1OU3RF\SQL2022;Initial Catalog=NDSDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{A3C7EC74-E0A8-4AAB-9D9B-F7EAFE72C9EE}DESKTOP-B1OU3RF\SQL2022.NDSDB;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.StageDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{566BB907-28AE-49CA-B27A-CF4B3D46D960}"
+      DTS:ObjectName="DESKTOP-B1OU3RF\SQL2022.StageDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-B1OU3RF\SQL2022;Initial Catalog=StageDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{566BB907-28AE-49CA-B27A-CF4B3D46D960}DESKTOP-B1OU3RF\SQL2022.StageDB;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\BOMON"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{EAB3CD29-6831-4C65-89F3-88B958C94A0F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="BOMON"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\BOMON\NDS_BOMON"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="NDS_BOMON"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[NDS_BOMON]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\BOMON\NDS_BOMON.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.NDSDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.NDSDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].Columns[MABM]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="6"
+                      cachedName="MABM"
+                      externalMetadataColumnId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[MABM]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[MABM]" />
+                    <inputColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].Columns[TENBM]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="TENBM"
+                      externalMetadataColumnId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[TENBM]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[TENBM]" />
+                    <inputColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].Columns[PHONG]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="PHONG"
+                      externalMetadataColumnId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[PHONG]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[PHONG]" />
+                    <inputColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].Columns[DIENTHOAI]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="DIENTHOAI"
+                      externalMetadataColumnId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[DIENTHOAI]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[DIENTHOAI]" />
+                    <inputColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].Columns[TRUONGBM]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="TRUONGBM"
+                      externalMetadataColumnId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[TRUONGBM]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[TRUONGBM]" />
+                    <inputColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].Columns[MAKHOA]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="6"
+                      cachedName="MAKHOA"
+                      externalMetadataColumnId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[MAKHOA]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[MAKHOA]" />
+                    <inputColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].Columns[NGAYNHANCHUC]"
+                      cachedDataType="dbDate"
+                      cachedName="NGAYNHANCHUC"
+                      externalMetadataColumnId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[NGAYNHANCHUC]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[NGAYNHANCHUC]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[BOMON_KEY]"
+                      dataType="i4"
+                      name="BOMON_KEY" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="MABM" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[TENBM]"
+                      dataType="wstr"
+                      length="100"
+                      name="TENBM" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[PHONG]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="PHONG" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[DIENTHOAI]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="DIENTHOAI" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[TRUONGBM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="TRUONGBM" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[MAKHOA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="MAKHOA" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[NGAYNHANCHUC]"
+                      dataType="dbDate"
+                      name="NGAYNHANCHUC" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input].ExternalColumns[UPDATE_DATE]"
+                      dataType="dbTimeStamp"
+                      name="UPDATE_DATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\BOMON\NDS_BOMON.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\BOMON\NDS_BOMON.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\BOMON\NDS_BOMON.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\BOMON\NDS_BOMON.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\BOMON\NDS_BOMON.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\BOMON\STG_BOMON"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="STG_BOMON"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[STG_BOMON]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\BOMON\STG_BOMON.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.StageDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.StageDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[MABM]"
+                      length="6"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[MABM]"
+                      name="MABM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[TENBM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[TENBM]"
+                      length="100"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[TENBM]"
+                      name="TENBM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[PHONG]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[PHONG]"
+                      length="3"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[PHONG]"
+                      name="PHONG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[DIENTHOAI]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[DIENTHOAI]"
+                      length="20"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[DIENTHOAI]"
+                      name="DIENTHOAI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[TRUONGBM]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[TRUONGBM]"
+                      length="3"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[TRUONGBM]"
+                      name="TRUONGBM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[MAKHOA]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[MAKHOA]"
+                      length="6"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[MAKHOA]"
+                      name="MAKHOA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[NGAYNHANCHUC]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[NGAYNHANCHUC]"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].Columns[NGAYNHANCHUC]"
+                      name="NGAYNHANCHUC"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="MABM" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[TENBM]"
+                      dataType="wstr"
+                      length="100"
+                      name="TENBM" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[PHONG]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="PHONG" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[DIENTHOAI]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="DIENTHOAI" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[TRUONGBM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="TRUONGBM" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[MAKHOA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="MAKHOA" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[NGAYNHANCHUC]"
+                      dataType="dbDate"
+                      name="NGAYNHANCHUC" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[BATCH_CET]"
+                      dataType="dbTimeStamp"
+                      name="BATCH_CET" />
+                    <externalMetadataColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output].ExternalColumns[INSERTED_AT]"
+                      dataType="dbTimeStamp"
+                      name="INSERTED_AT" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[MABM]"
+                      name="MABM" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[TENBM]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[TENBM]"
+                      name="TENBM" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[PHONG]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[PHONG]"
+                      name="PHONG" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[DIENTHOAI]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[DIENTHOAI]"
+                      name="DIENTHOAI" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[TRUONGBM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[TRUONGBM]"
+                      name="TRUONGBM" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[MAKHOA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[MAKHOA]"
+                      name="MAKHOA" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[NGAYNHANCHUC]"
+                      dataType="dbDate"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[NGAYNHANCHUC]"
+                      name="NGAYNHANCHUC" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\BOMON.Paths[OLE DB Source Output]"
+              endId="Package\BOMON\NDS_BOMON.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\BOMON\STG_BOMON.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\GIAOVIEN"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{C1A2A754-935D-4FCC-A815-F1D15AD697DD}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="GIAOVIEN"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\GIAOVIEN\NDS GIAOVIEN"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="NDS GIAOVIEN"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[NDS_GIAOVIEN]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\GIAOVIEN\NDS GIAOVIEN.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.NDSDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.NDSDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[MAGV]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="MAGV"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[MAGV]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[MAGV]" />
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[HOTEN]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="HOTEN"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[HOTEN]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[HOTEN]" />
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[LUONG]"
+                      cachedDataType="i4"
+                      cachedName="LUONG"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[LUONG]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[LUONG]" />
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[PHAI]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="PHAI"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[PHAI]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[PHAI]" />
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[NGAYSINH]"
+                      cachedDataType="dbDate"
+                      cachedName="NGAYSINH"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[NGAYSINH]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[NGAYSINH]" />
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[DIACHI]"
+                      cachedDataType="wstr"
+                      cachedLength="120"
+                      cachedName="DIACHI"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[DIACHI]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[DIACHI]" />
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[GVQLCM]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="GVQLCM"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[GVQLCM]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[GVQLCM]" />
+                    <inputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].Columns[MABM]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="6"
+                      cachedName="MABM"
+                      externalMetadataColumnId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[MABM]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[MABM]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[GIAOVIEN_KEY]"
+                      dataType="i4"
+                      name="GIAOVIEN_KEY" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[MAGV]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="MAGV" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[HOTEN]"
+                      dataType="wstr"
+                      length="50"
+                      name="HOTEN" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[LUONG]"
+                      dataType="i4"
+                      name="LUONG" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[PHAI]"
+                      dataType="wstr"
+                      length="3"
+                      name="PHAI" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[NGAYSINH]"
+                      dataType="dbDate"
+                      name="NGAYSINH" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[DIACHI]"
+                      dataType="wstr"
+                      length="120"
+                      name="DIACHI" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[GVQLCM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="GVQLCM" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="MABM" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input].ExternalColumns[UPDATE_DATE]"
+                      dataType="dbTimeStamp"
+                      name="UPDATE_DATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\GIAOVIEN\NDS GIAOVIEN.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\GIAOVIEN\NDS GIAOVIEN.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\NDS GIAOVIEN.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\GIAOVIEN\NDS GIAOVIEN.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\GIAOVIEN\STG_GIAOVIEN"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="STG_GIAOVIEN"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[STG_GIAOVIEN]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\GIAOVIEN\STG_GIAOVIEN.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.StageDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-B1OU3RF\SQL2022.StageDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[MAGV]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[MAGV]"
+                      length="3"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[MAGV]"
+                      name="MAGV"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[HOTEN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[HOTEN]"
+                      length="50"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[HOTEN]"
+                      name="HOTEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[LUONG]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[LUONG]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[LUONG]"
+                      name="LUONG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[PHAI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[PHAI]"
+                      length="3"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[PHAI]"
+                      name="PHAI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[NGAYSINH]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[NGAYSINH]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[NGAYSINH]"
+                      name="NGAYSINH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[DIACHI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[DIACHI]"
+                      length="120"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[DIACHI]"
+                      name="DIACHI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[GVQLCM]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[GVQLCM]"
+                      length="3"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[GVQLCM]"
+                      name="GVQLCM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[MABM]"
+                      length="6"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[MABM]"
+                      name="MABM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[BATCH_CET]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[BATCH_CET]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[BATCH_CET]"
+                      name="BATCH_CET"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[INSERTED_AT]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[INSERTED_AT]"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].Columns[INSERTED_AT]"
+                      name="INSERTED_AT"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[MAGV]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="MAGV" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[HOTEN]"
+                      dataType="wstr"
+                      length="50"
+                      name="HOTEN" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[LUONG]"
+                      dataType="i4"
+                      name="LUONG" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[PHAI]"
+                      dataType="wstr"
+                      length="3"
+                      name="PHAI" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[NGAYSINH]"
+                      dataType="dbDate"
+                      name="NGAYSINH" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[DIACHI]"
+                      dataType="wstr"
+                      length="120"
+                      name="DIACHI" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[GVQLCM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="GVQLCM" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="MABM" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[BATCH_CET]"
+                      dataType="dbTimeStamp"
+                      name="BATCH_CET" />
+                    <externalMetadataColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output].ExternalColumns[INSERTED_AT]"
+                      dataType="dbTimeStamp"
+                      name="INSERTED_AT" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[MAGV]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[MAGV]"
+                      name="MAGV" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[HOTEN]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[HOTEN]"
+                      name="HOTEN" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[LUONG]"
+                      dataType="i4"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[LUONG]"
+                      name="LUONG" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[PHAI]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[PHAI]"
+                      name="PHAI" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[NGAYSINH]"
+                      dataType="dbDate"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[NGAYSINH]"
+                      name="NGAYSINH" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[DIACHI]"
+                      dataType="wstr"
+                      length="120"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[DIACHI]"
+                      name="DIACHI" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[GVQLCM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[GVQLCM]"
+                      name="GVQLCM" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[MABM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[MABM]"
+                      name="MABM" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[BATCH_CET]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[BATCH_CET]"
+                      name="BATCH_CET" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[INSERTED_AT]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[INSERTED_AT]"
+                      name="INSERTED_AT" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\GIAOVIEN.Paths[OLE DB Source Output]"
+              endId="Package\GIAOVIEN\NDS GIAOVIEN.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\GIAOVIEN\STG_GIAOVIEN.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{C065EDE7-CFE1-4723-A778-9BE19543A310}"
+      DTS:From="Package\BOMON"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\GIAOVIEN" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="117.6,41.6"
+          Id="Package\BOMON"
+          TopLeft="267.499985384445,135.199999059836" />
+        <NodeLayout
+          Size="128.8,41.6"
+          Id="Package\GIAOVIEN"
+          TopLeft="264.166652233237,232.266665051513" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="327.433318808841,176.799999059836">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55.4666659916772"
+              Start="0,0"
+              End="0,47.9666659916772">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.9666659916772" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\BOMON">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="144.8,41.6"
+          Id="Package\BOMON\STG_BOMON"
+          TopLeft="255.833319355217,147.333332308796" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\BOMON\NDS_BOMON"
+          TopLeft="269.166651960049,227.933331748313" />
+        <EdgeLayout
+          Id="Package\BOMON.Paths[OLE DB Source Output]"
+          TopLeft="328.233319355217,188.933332308796">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.7333326048322,38.9999994395177"
+              Start="0,0"
+              End="13.7333326048322,31.4999994395177">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.4999997197588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.4999997197588"
+                    Point2="0,19.4999997197588"
+                    Point3="4,19.4999997197588" />
+                  <mssgle:LineSegment
+                    End="9.73333260483219,19.4999997197588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.73333260483219,19.4999997197588"
+                    Point2="13.7333326048322,19.4999997197588"
+                    Point3="13.7333326048322,23.4999997197588" />
+                  <mssgle:LineSegment
+                    End="13.7333326048322,31.4999994395177" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\GIAOVIEN">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\GIAOVIEN\STG_GIAOVIEN"
+          TopLeft="319.999995231628,243.999996364117" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\GIAOVIEN\NDS GIAOVIEN"
+          TopLeft="321.999995201826,390.999994173646" />
+        <EdgeLayout
+          Id="Package\GIAOVIEN.Paths[OLE DB Source Output]"
+          TopLeft="398.399995216727,285.599996364117">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,105.399997809529"
+              Start="0,0"
+              End="0,97.8999978095293">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,97.8999978095293" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\BOMON\STG_BOMON">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\BOMON\NDS_BOMON">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\GIAOVIEN\STG_GIAOVIEN">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\GIAOVIEN\NDS GIAOVIEN">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
